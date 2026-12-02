@@ -24,7 +24,8 @@ module "grafana" {
 
 module "airflow" {
   source = "./modules/airflow"
-  # If you want Airflow to connect to your existing PostgreSQL, you need to pass db_password and other variables in; the simplified version uses SQLite
+  # Add network_id if it needs to talk to postgres or minio
+  # network_id = module.network.network_id
 }
 
 module "minio" {

@@ -93,8 +93,7 @@
         </div>
     </div>
 
-    <!-- AI Chat Widget -->
-        <!-- AI Chat Widget (Collapsible) -->
+    <!-- AI Chat Widget (Collapsible) -->
     <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1000;">
         
         <!-- The Chat Window (Hidden by default) -->
@@ -121,39 +120,31 @@
 
     </div>
 
+    <!-- UNIFIED JAVASCRIPT LOGIC -->
     <script>
-        // Function to toggle the chat window
+        // 1. Toggle Logic
         function toggleChat() {
             const chatWindow = document.getElementById('chat-window');
             const toggleBtn = document.getElementById('chat-toggle-btn');
             
             if (chatWindow.style.display === 'none') {
                 chatWindow.style.display = 'block';
-                toggleBtn.style.display = 'none'; // Hide the round button
+                toggleBtn.style.display = 'none'; 
             } else {
                 chatWindow.style.display = 'none';
-                toggleBtn.style.display = 'block'; // Show the round button
+                toggleBtn.style.display = 'block'; 
             }
         }
 
-        // --- YOUR EXISTING AI LOGIC (getAuthToken, sendMessage) GOES HERE ---
-        async function getAuthToken() { /* ... */ }
-        async function sendMessage() { /* ... */ }
-        
-        // ... (Keep your existing JavaScript for the AI) ...
-    </script>
-
-    <script>
-                async function getAuthToken() {
-            // 1. Check if we have a token saved
+        // 2. Auth Logic
+        async function getAuthToken() {
             let token = localStorage.getItem('jwt_token');
             if (token) return token;
-
-            // 2. If no token, FORCE the user to the login page
             window.location.href = '/login'; 
             return null;
         }
 
+        // 3. AI Message Logic
         async function sendMessage() {
             const input = document.getElementById('chat-input');
             const chatBody = document.getElementById('chat-body');
@@ -193,6 +184,7 @@
             chatBody.scrollTop = chatBody.scrollHeight;
         }
 
+        // 4. Enter Key Listener
         document.getElementById('chat-input').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') sendMessage();
         });
