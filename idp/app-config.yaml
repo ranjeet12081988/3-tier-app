@@ -1,0 +1,21 @@
+app:
+  title: My Internal Developer Platform
+  baseUrl: http://localhost:7007
+
+organization:
+  name: Ranjeet Corp
+
+backend:
+  baseUrl: http://localhost:7007
+  database:
+    client: pg
+    connection:
+      host: postgres
+      port: 5432
+      user: backstage
+      password: backstage
+
+catalog:
+  import:
+    entityFile:
+      target: ./catalog-info.yaml

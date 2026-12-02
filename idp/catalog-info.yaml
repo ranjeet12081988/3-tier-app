@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: 3-tier-app
+  description: AI-powered Product Catalog
+  annotations:
+    github.com/project-slug: ranjeet1988/3-tier-app
+spec:
+  type: service
+  lifecycle: production
+  owner: user:guest

@@ -1,0 +1,37 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: 3-tier-app-template
+  title: 3-Tier AI App
+  description: Scaffolds a new Spring Boot + AI application
+spec:
+  owner: user:guest
+  type: service
+  parameters:
+    - title: App Details
+      required: [name]
+      properties:
+        name:
+          title: App Name
+          type: string
+          description: Unique name for the new app
+  steps:
+    - id: fetch
+      name: Fetch Skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        repoUrl: github.com?owner=ranjeet1988&repo=${{ parameters.name }}
+        defaultBranch: main
+    - id: register
+      name: Register in Catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml

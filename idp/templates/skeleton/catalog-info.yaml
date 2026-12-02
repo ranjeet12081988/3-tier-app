@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: Generated 3-Tier AI App
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
